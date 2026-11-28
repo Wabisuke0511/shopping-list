@@ -113,7 +113,8 @@
   function showPass(show) { passPanel.hidden = !show; if (show) passInput.focus(); }
 
   $('btnPassSave').addEventListener('click', function () {
-    var v = passInput.value.trim();
+    // 全角で入ってしまっても半角に直す（日本語キーボードで起きがち）
+    var v = passInput.value.normalize('NFKC').replace(/\s+/g, '');
     if (!v) return;
     lsSet(KEY_PASS, v);
     passInput.value = '';
