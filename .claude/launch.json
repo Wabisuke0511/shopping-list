@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "voice-task-list",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["serve", "-l", "3461", "."],
+      "port": 3461
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>話すだけ買い物リスト</title>
+<meta name="theme-color" content="#2f9e6e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="買い物リスト">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="viewSay" class="view">
+  <h1>話して、判定</h1>
+  <p class="hint">キーボードの🎤で、思いつくまま話してください。</p>
+
+  <textarea id="input" rows="6" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false"
+    placeholder="例：牛乳2本と、あ、卵はまだあるか。パン買って…"></textarea>
+
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+  <button id="btnJudge" class="btn primary" type="button">判定</button>
+
+  <section id="candidates" class="panel" hidden>
+    <h2>変更の候補</h2>
+    <p class="hint">チェックを外すと反映しません。名前や数量は直せます。</p>
+    <div id="candList"></div>
+    <div class="row">
+      <button id="btnCancel" class="btn" type="button">やめる</button>
+      <button id="btnApply" class="btn primary" type="button">反映</button>
+    </div>
+  </section>
+
+  <section id="passPanel" class="panel" hidden>
+    <h2>合言葉</h2>
+    <p class="hint">最初に一度だけ入力します（この端末に保存されます）。</p>
+    <input id="passInput" type="password" autocomplete="off" autocapitalize="off" placeholder="合言葉">
+    <button id="btnPassSave" class="btn" type="button">保存</button>
+  </section>
+</main>
+
+<main id="viewList" class="view" hidden>
+  <h1>買い物リスト</h1>
+  <ul id="list" class="list"></ul>
+  <p id="empty" class="empty" hidden>リストは空です。<br>「話す」から追加しましょう。</p>
+  <div class="listbar">
+    <button id="btnClear" class="btn danger" type="button">購入済みを削除</button>
+  </div>
+</main>
+
+<nav class="tabs">
+  <button id="tabSay" class="tab active" type="button"><span class="ico">🎤</span>話す</button>
+  <button id="tabList" class="tab" type="button"><span class="ico">🛒</span>リスト<span id="count" class="badge" hidden>0</span></button>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
