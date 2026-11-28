@@ -1,4 +1,4 @@
-// 話すだけ買い物リスト：画面の動き。ユーザー入力は textContent / value だけで扱い、innerHTML は使わない。
+// Voice List：画面の動き。ユーザー入力は textContent / value だけで扱い、innerHTML は使わない。
 (function () {
   'use strict';
   var CFG = window.APP_CONFIG;

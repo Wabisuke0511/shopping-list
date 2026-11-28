@@ -1,6 +1,6 @@
 {
-  "name": "話すだけ買い物リスト",
-  "short_name": "買い物リスト",
+  "name": "Voice List",
+  "short_name": "Voice List",
   "display": "standalone",
   "start_url": "./",
   "scope": "./",
